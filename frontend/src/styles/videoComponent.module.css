@@ -1,0 +1,340 @@
+/* ---------- Lobby ---------- */
+.lobbyPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(76, 111, 255, 0.18), transparent 60%),
+    var(--bg-base);
+}
+
+.lobbyCard {
+  width: 100%;
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-3);
+}
+
+.lobbyPreviewWrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  aspect-ratio: 4 / 3;
+}
+
+.lobbyPreviewVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.lobbyPreviewLabel {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.65rem;
+}
+
+.lobbyForm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lobbyEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.6rem;
+}
+
+.lobbyTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+  color: var(--text-primary);
+}
+
+.lobbyField {
+  margin-bottom: 1rem;
+}
+
+.lobbyConnectButton {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* ---------- In-call ---------- */
+.meetVideoContainer {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(76, 111, 255, 0.1), transparent 65%),
+    var(--bg-base);
+}
+
+.statusPill {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--live);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 0.75rem;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+.conferenceView {
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+  padding: 4.5rem 1rem 7.5rem;
+  align-content: center;
+  justify-items: stretch;
+}
+
+.remoteTile {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  aspect-ratio: 16 / 10;
+}
+
+.remoteTile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.emptyState {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-tertiary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.meetUserVideo {
+  position: absolute;
+  bottom: 6.5rem;
+  left: 1rem;
+  z-index: 6;
+  height: 22vh;
+  min-height: 130px;
+  width: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-2);
+  object-fit: cover;
+  transform: scaleX(-1);
+  background: var(--surface-2);
+}
+
+/* Floating control bar */
+.buttonContainers {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-overlay);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  padding: 0.55rem;
+  box-shadow: var(--shadow-3);
+}
+
+.controlButton {
+  color: var(--text-primary) !important;
+  background: var(--surface-3) !important;
+  width: 46px;
+  height: 46px;
+}
+
+.controlButton:hover {
+  background: var(--surface-2) !important;
+}
+
+.controlButtonOff {
+  background: var(--surface-2) !important;
+  color: var(--text-tertiary) !important;
+}
+
+.controlButtonEnd {
+  color: var(--text-on-accent) !important;
+  background: var(--warm) !important;
+  width: 46px;
+  height: 46px;
+}
+
+.controlButtonEnd:hover {
+  background: var(--warm-hover) !important;
+}
+
+/* Chat panel */
+.chatRoom {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 15;
+  height: 100%;
+  width: min(380px, 100%);
+  background: var(--surface-overlay);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-left: 1px solid var(--border-default);
+  box-shadow: var(--shadow-3);
+  animation: slideIn var(--duration-base) var(--ease-out);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.chatContainer {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.chatHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.chatTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.chatCloseButton {
+  color: var(--text-secondary) !important;
+}
+
+.chattingDisplay {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.chatMessage {
+  margin-bottom: 1rem;
+}
+
+.chatSender {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--accent-hover);
+  margin: 0 0 0.15rem;
+}
+
+.chatText {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.chatEmpty {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.chattingArea {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.chatInput {
+  flex: 1;
+}
+
+@media (max-width: 640px) {
+  .lobbyCard {
+    grid-template-columns: 1fr;
+  }
+
+  .meetUserVideo {
+    height: 16vh;
+    min-height: 96px;
+  }
+
+  .chatRoom {
+    width: 100%;
+  }
+
+  .conferenceView {
+    padding: 4.5rem 0.5rem 7.5rem;
+  }
+}

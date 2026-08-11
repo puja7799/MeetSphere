@@ -1,0 +1,79 @@
+/**
+ * Design tokens
+ * A dark, product-grade palette with a single signal-blue accent and a
+ * mono type used for meeting codes — the app's core mechanic.
+ */
+:root {
+  /* Surfaces */
+  --bg-base: #08090c;
+  --bg-elevated: #0d0e12;
+  --surface-1: #131419;
+  --surface-2: #1a1b21;
+  --surface-3: #22232a;
+  --surface-overlay: rgba(13, 14, 18, 0.86);
+
+  /* Borders */
+  --border-subtle: #24252c;
+  --border-default: #2c2d35;
+  --border-strong: #3c3e48;
+
+  /* Text */
+  --text-primary: #f5f6f8;
+  --text-secondary: #a6a8b3;
+  --text-tertiary: #6f717c;
+  --text-on-accent: #ffffff;
+
+  /* Accent — signal blue */
+  --accent: #4c6fff;
+  --accent-hover: #6483ff;
+  --accent-active: #3c5ae0;
+  --accent-soft: rgba(76, 111, 255, 0.14);
+  --accent-border: rgba(76, 111, 255, 0.35);
+
+  /* Status */
+  --live: #34d399;
+  --live-soft: rgba(52, 211, 153, 0.14);
+  --warm: #ff6b4a;
+  --warm-hover: #ff8266;
+  --warm-soft: rgba(255, 107, 74, 0.14);
+  --danger: #f2545b;
+
+  /* Focus */
+  --focus-ring: #7c93ff;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 24px 64px rgba(0, 0, 0, 0.5);
+
+  /* Type */
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

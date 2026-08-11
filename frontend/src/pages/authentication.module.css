@@ -1,0 +1,135 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-base);
+}
+
+.brandPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background:
+    radial-gradient(70% 55% at 20% 15%, rgba(76, 111, 255, 0.28), transparent 60%),
+    radial-gradient(50% 45% at 85% 85%, rgba(52, 211, 153, 0.14), transparent 60%),
+    var(--bg-elevated);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.brandCopy {
+  max-width: 26rem;
+  margin-top: clamp(2rem, 12vh, 6rem);
+}
+
+.brandTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 0.9rem;
+}
+
+.brandText {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.brandFooter {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+
+.formPanel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.formCard {
+  width: 100%;
+  max-width: 380px;
+}
+
+.formHeading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+  color: var(--text-primary);
+}
+
+.formSubheading {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.75rem;
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 0.25rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  margin-bottom: 1.75rem;
+}
+
+.tab {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-full);
+  padding: 0.5rem 1.15rem;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tabActive {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.field {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.errorText {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--danger);
+  min-height: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    display: none;
+  }
+}

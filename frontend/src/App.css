@@ -1,0 +1,7 @@
+/* Legacy page-specific rules have moved into per-page CSS Modules
+   (see src/pages/*.module.css and src/styles/*.module.css).
+   This file now only holds app-shell level rules. */
+
+.App {
+  min-height: 100vh;
+}
